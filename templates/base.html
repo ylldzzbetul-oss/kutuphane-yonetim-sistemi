@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Kitaplık{% endblock %} | Kütüphane Yönetimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="shell">
+<aside class="sidebar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">B.</span><span>kitaplık<small>LIBRARY MANAGEMENT</small></span></a>
+<nav><span class="nav-label">MENÜ</span>
+<a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint=='index' else '' }}">◫ <span>Genel Bakış</span></a>
+<a href="{{ url_for('books') }}" class="{{ 'active' if request.endpoint=='books' else '' }}">▤ <span>Kitaplar</span></a>
+<a href="{{ url_for('members') }}" class="{{ 'active' if request.endpoint=='members' else '' }}">♙ <span>Üyeler</span></a>
+<a href="{{ url_for('loans') }}" class="{{ 'active' if request.endpoint=='loans' else '' }}">⇄ <span>Ödünç & İade</span></a>
+<a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint=='reports' else '' }}">▥ <span>Raporlar</span></a>
+</nav><div class="side-note"><div class="note-mark">✦</div><b>Bilgiye açılan kapı.</b><p>Kütüphanenizi tek yerden, kolayca yönetin.</p></div><div class="side-foot">KÜTÜPHANE YÖNETİM SİSTEMİ · 2026</div></aside>
+<main class="main"><header class="topbar"><div class="mobile-brand">B. <b>kitaplık</b></div><div class="crumb">YÖNETİM PANELİ <span>/</span> {% block crumb %}Genel Bakış{% endblock %}</div><div class="profile"><span class="avatar">Y</span><span>Yönetici<small>Admin</small></span></div></header>
+<section class="content">{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}</section><footer>© 2026 Kitaplık · Kütüphane Yönetim Sistemi</footer></main></div></body></html>
