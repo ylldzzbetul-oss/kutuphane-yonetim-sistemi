@@ -44,7 +44,7 @@ def init_db():
               ("Ayşe Demir","ayse@example.com","05550000001"),
               ("Mehmet Yılmaz","mehmet@example.com","05550000002")
             ])
-
+init_db()
 @app.route("/")
 def index():
     with db() as c:
